@@ -3,97 +3,92 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Anniversary 💖</title>
+  <title>Happy 7 Month Anniversary Prachi</title>
   <style>
     :root {
-      --bg-pink: #fff0f5;
-      --card-white: #ffffff;
-      --milk-cream: #fdf8f5;
-      --mocha-brown: #5c3d2e;
-      --accent-pink: #ff7aa2;
-      --accent-dark: #e05680;
+      --bg-pink: #f7c6d8;
+      --bg-soft: #fde8f0;
+      --card-bg: #fff9fb;
+      --accent: #b8325a;
+      --accent-dark: #8c1d40;
+      --text: #3b1c28;
+      --border: #e5a9bf;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
     body {
-      background-color: var(--bg-pink);
-      color: var(--mocha-brown);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, var(--bg-soft), var(--bg-pink));
+      color: var(--text);
       min-height: 100vh;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
+      justify-content: center;
       padding: 20px;
       overflow-x: hidden;
-      position: relative;
     }
 
-    /* Floating Hearts Background */
-    .hearts-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-
-    .floating-heart {
-      position: absolute;
-      bottom: -40px;
-      font-size: 1.4rem;
-      opacity: 0.7;
-      animation: floatUp linear infinite;
-    }
-
-    .floating-chibi {
-      position: absolute;
-      bottom: -60px;
-      width: 44px;
-      height: 44px;
-      opacity: 0.85;
-      animation: floatUp linear infinite;
-    }
-
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) scale(0.9) rotate(0deg);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.75;
-      }
-      85% {
-        opacity: 0.75;
-      }
-      100% {
-        transform: translateY(-110vh) scale(1.2) rotate(20deg);
-        opacity: 0;
-      }
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      background: var(--card-white);
+    .stage {
       width: 100%;
-      max-width: 430px;
-      border-radius: 28px;
-      padding: 30px 24px;
-      box-shadow: 0 12px 30px rgba(92, 61, 46, 0.12);
-      text-align: center;
-      border: 3px solid #ffd6e4;
-      animation: fadePop 0.45s ease;
+      max-width: 820px;
+      background: var(--card-bg);
+      border: 3px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 14px 35px rgba(140, 29, 64, 0.14);
+      position: relative;
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
     }
 
-    @keyframes fadePop {
+    .slide {
+      display: none;
+    }
+
+    .slide.active {
+      display: block;
+      animation: pageZoomIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageZoomIn {
       from {
         opacity: 0;
-        transform: translateY(12px) scale(0.98);
+        transform: scale(0.95) translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: var(--accent);
+      margin-bottom: 20px;
+      animation: titlePop 0.5s ease both;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+    }
+
+    h2 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+
+    @keyframes titlePop {
+      from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.97);
       }
       to {
         opacity: 1;
@@ -101,446 +96,504 @@
       }
     }
 
-    .hidden {
-      display: none !important;
-    }
-
-    /* Cute Bear Avatar Badge */
-    .bear-badge {
-      font-size: 3.3rem;
-      margin-bottom: 10px;
-      display: inline-block;
-      animation: heartbeat 1.8s infinite;
-    }
-
-    .chibi-row {
+    .media-box {
+      position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-      animation: heartbeat 1.8s infinite;
-    }
-
-    .chibi-cat {
-      width: 64px;
-      height: 64px;
-      display: inline-block;
-    }
-
-    @keyframes heartbeat {
-      0%, 100% { transform: scale(1) translateY(0); }
-      25% { transform: scale(1.08) translateY(-4px); }
-      50% { transform: scale(1) translateY(0); }
-      75% { transform: scale(1.05) translateY(-2px); }
-    }
-
-    h1 {
-      font-size: 1.55rem;
-      margin-bottom: 8px;
-    }
-
-    p.subtitle {
-      font-size: 0.95rem;
-      color: #8c6b5d;
-      margin-bottom: 20px;
-    }
-
-    /* Passcode Screen */
-    .dots {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 12px;
-    }
-
-    .dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 2px solid var(--accent-pink);
-      background: transparent;
-      transition: background 0.2s, transform 0.2s;
-    }
-
-    .dot.filled {
-      background: var(--accent-pink);
-      transform: scale(1.1);
-    }
-
-    .error-msg {
-      color: #d9385a;
-      font-size: 0.85rem;
-      height: 20px;
-      margin-bottom: 14px;
-      font-weight: 600;
-    }
-
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      max-width: 260px;
-      margin: 0 auto;
-    }
-
-    .key-btn {
-      background: var(--milk-cream);
-      border: 2px solid #f3dfd5;
-      border-radius: 50%;
-      width: 68px;
-      height: 68px;
-      font-size: 1.3rem;
-      font-weight: bold;
-      color: var(--mocha-brown);
-      cursor: pointer;
-      transition: transform 0.12s, background 0.2s;
-      margin: 0 auto;
-    }
-
-    .key-btn:hover {
-      background: #ffe3ec;
-      border-color: var(--accent-pink);
-    }
-
-    .key-btn:active {
-      transform: scale(0.92);
-    }
-
-    .shake {
-      animation: shake 0.35s;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      75% { transform: translateX(8px); }
-    }
-
-    /* Yes / No Prompt Screen */
-    .btn-row {
-      display: flex;
-      justify-content: center;
       gap: 16px;
-      margin-top: 24px;
+      flex-wrap: wrap;
+      margin: 16px auto 22px;
     }
 
-    .action-btn {
-      padding: 12px 28px;
-      border: none;
-      border-radius: 999px;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
+    .media-box img {
+      max-width: 240px;
+      max-height: 190px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      background: #ffeef4;
+      position: relative;
+      z-index: 2;
+      animation: gentleFloat 3.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Page 1: Floating hearts around GIF + pulsing YES buttons */
+    .floating-hearts {
+      position: absolute;
+      inset: -10px 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart-float {
+      position: absolute;
+      color: #e23b6d;
+      font-size: 1.2rem;
+      opacity: 0;
+      animation: riseHeart 2.8s ease-in infinite;
+    }
+
+    .heart-float:nth-child(1) { left: 22%; bottom: 0; animation-delay: 0s; font-size: 1.1rem; }
+    .heart-float:nth-child(2) { left: 36%; bottom: 5px; animation-delay: 0.7s; font-size: 1.4rem; }
+    .heart-float:nth-child(3) { right: 36%; bottom: 0; animation-delay: 1.3s; font-size: 1.2rem; }
+    .heart-float:nth-child(4) { right: 22%; bottom: 8px; animation-delay: 2s; font-size: 1.5rem; }
+
+    @keyframes riseHeart {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.7);
+      }
+      25% {
+        opacity: 0.9;
+      }
+      85% {
+        opacity: 0.75;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-85px) scale(1.15);
+      }
+    }
+
+    .yes-group {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 12px;
+      flex-wrap: wrap;
     }
 
     .btn-yes {
-      background: var(--accent-pink);
-      color: white;
-      box-shadow: 0 4px 12px rgba(255, 122, 162, 0.4);
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 36px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      animation: yesPulse 2s ease-in-out infinite;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
 
     .btn-yes:hover {
       background: var(--accent-dark);
-      transform: scale(1.06);
+      transform: scale(1.08);
     }
 
-    .btn-no {
-      background: #f0e4df;
-      color: var(--mocha-brown);
+    @keyframes yesPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
     }
 
-    /* Main Anniversary Screen */
-    .love-card {
-      background: var(--milk-cream);
-      border-radius: 18px;
-      padding: 20px;
-      margin: 18px 0;
-      text-align: left;
-      line-height: 1.65;
+    /* Page 2: Staggered pop-in callout boxes */
+    .points-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .point-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
       font-size: 0.96rem;
-      border: 1px solid #f3dfd5;
+      line-height: 1.4;
+      opacity: 0;
     }
 
-    .love-card p + p {
+    .slide.active .point-card {
+      animation: cardStagger 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .slide.active .point-card:nth-child(1) { animation-delay: 0.1s; }
+    .slide.active .point-card:nth-child(2) { animation-delay: 0.2s; }
+    .slide.active .point-card:nth-child(3) { animation-delay: 0.3s; }
+    .slide.active .point-card:nth-child(4) { animation-delay: 0.4s; }
+
+    /* Page 3: Pulsing heart glow behind couple GIFs */
+    .heart-aura {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 18px;
+      border-radius: 20px;
+    }
+
+    .heart-aura::before {
+      content: "♥";
+      position: absolute;
+      font-size: 13rem;
+      color: rgba(242, 130, 173, 0.28);
+      z-index: 1;
+      animation: auraPulse 2.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.55; }
+      50% { transform: scale(1.08); opacity: 0.9; }
+    }
+
+    /* Page 4: Describe you 2x2 grid with staggered animation */
+    .describe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .desc-item {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      opacity: 0;
+    }
+
+    .slide.active .desc-item {
+      animation: cardStagger 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .slide.active .desc-item:nth-child(1) { animation-delay: 0.1s; }
+    .slide.active .desc-item:nth-child(2) { animation-delay: 0.2s; }
+    .slide.active .desc-item:nth-child(3) { animation-delay: 0.3s; }
+    .slide.active .desc-item:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes cardStagger {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .desc-item strong {
+      display: block;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    /* Page 5: Letter slide-up animation */
+    .letter-box {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      line-height: 1.65;
+      font-size: 1rem;
+      max-height: 270px;
+      overflow-y: auto;
+      opacity: 0;
+    }
+
+    .slide.active .letter-box {
+      animation: cardStagger 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+
+    .letter-box p + p {
       margin-top: 12px;
     }
 
-    .signature {
-      margin-top: 14px;
+    /* Page 6: Love Meter needle sweep & heart pulse */
+    .meter-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 14px 0 8px;
+    }
+
+    .meter-svg {
+      width: 320px;
+      max-width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .needle-group {
+      transform-origin: 120px 120px;
+      transform: rotate(-135deg);
+    }
+
+    .slide.active .needle-group {
+      animation: needleSweep 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s forwards;
+    }
+
+    @keyframes needleSweep {
+      from { transform: rotate(-135deg); }
+      to { transform: rotate(42deg); }
+    }
+
+    .meter-heart {
+      transform-origin: center;
+      animation: heartBeat 1.5s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .meter-label {
+      margin-top: 10px;
       font-weight: 700;
       color: var(--accent-dark);
+      font-size: 1.15rem;
+      opacity: 0;
     }
 
-    .gallery {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
+    .slide.active .meter-label {
+      animation: titlePop 0.5s ease 0.7s forwards;
     }
 
-    .photo-box {
-      background: #ffe8f0;
-      border-radius: 14px;
-      padding: 8px;
-      transition: transform 0.2s;
+    /* Navigation bar */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
     }
 
-    .photo-box:hover {
-      transform: translateY(-3px);
-    }
-
-    .photo-box img {
-      width: 100%;
-      height: 120px;
-      object-fit: cover;
+    .nav-btn {
+      background: #fff;
+      color: var(--accent);
+      border: 2px solid var(--accent);
       border-radius: 10px;
-      display: block;
+      padding: 8px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
     }
 
-    .photo-caption {
-      font-size: 0.8rem;
-      margin-top: 6px;
-      font-weight: 600;
+    .nav-btn:hover:not(:disabled) {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .dot.active {
+      background: var(--accent);
+      transform: scale(1.25);
+    }
+
+    @media (max-width: 600px) {
+      .points-grid,
+      .describe-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-
-  <!-- REUSABLE CHIBI CAT SVG TEMPLATE -->
-  <svg style="display: none;" aria-hidden="true">
-    <defs>
-      <g id="chibi-cat-cream">
-        <path d="M14 26 L10 8 L25 18 Z" fill="#fffaf5" stroke="#5c3d2e" stroke-width="2.5" stroke-linejoin="round" />
-        <path d="M50 26 L54 8 L39 18 Z" fill="#fffaf5" stroke="#5c3d2e" stroke-width="2.5" stroke-linejoin="round" />
-        <path d="M15 23 L13 12 L22 18 Z" fill="#ffb3cb" />
-        <path d="M49 23 L51 12 L42 18 Z" fill="#ffb3cb" />
-        <ellipse cx="32" cy="36" rx="22" ry="18" fill="#fffaf5" stroke="#5c3d2e" stroke-width="2.5" />
-        <circle cx="24" cy="35" r="3" fill="#5c3d2e" />
-        <circle cx="40" cy="35" r="3" fill="#5c3d2e" />
-        <circle cx="23" cy="34" r="1" fill="#ffffff" />
-        <circle cx="39" cy="34" r="1" fill="#ffffff" />
-        <ellipse cx="18" cy="40" rx="4" ry="2.5" fill="#ff9ebb" opacity="0.75" />
-        <ellipse cx="46" cy="40" rx="4" ry="2.5" fill="#ff9ebb" opacity="0.75" />
-        <path d="M30 39 L34 39 L32 41.5 Z" fill="#ff7aa2" />
-        <path d="M27 43 Q29.5 46 32 43 Q34.5 46 37 43" fill="none" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round" />
-      </g>
-      <g id="chibi-cat-mocha">
-        <path d="M14 26 L10 8 L25 18 Z" fill="#8d624c" stroke="#5c3d2e" stroke-width="2.5" stroke-linejoin="round" />
-        <path d="M50 26 L54 8 L39 18 Z" fill="#8d624c" stroke="#5c3d2e" stroke-width="2.5" stroke-linejoin="round" />
-        <path d="M15 23 L13 12 L22 18 Z" fill="#ffb3cb" />
-        <path d="M49 23 L51 12 L42 18 Z" fill="#ffb3cb" />
-        <ellipse cx="32" cy="36" rx="22" ry="18" fill="#8d624c" stroke="#5c3d2e" stroke-width="2.5" />
-        <circle cx="24" cy="35" r="3" fill="#fffaf5" />
-        <circle cx="40" cy="35" r="3" fill="#fffaf5" />
-        <circle cx="24.5" cy="35" r="1.8" fill="#5c3d2e" />
-        <circle cx="39.5" cy="35" r="1.8" fill="#5c3d2e" />
-        <ellipse cx="18" cy="40" rx="4" ry="2.5" fill="#ff9ebb" opacity="0.75" />
-        <ellipse cx="46" cy="40" rx="4" ry="2.5" fill="#ff9ebb" opacity="0.75" />
-        <path d="M30 39 L34 39 L32 41.5 Z" fill="#ff7aa2" />
-        <path d="M27 43 Q29.5 46 32 43 Q34.5 46 37 43" fill="none" stroke="#fffaf5" stroke-width="2" stroke-linecap="round" />
-      </g>
-    </defs>
-  </svg>
-
-  <!-- FLOATING HEARTS LAYER -->
-  <div class="hearts-bg" id="hearts-bg"></div>
-
-  <!-- SCREEN 1: PASSCODE LOCK -->
-  <div id="screen-lock" class="container">
-    <div class="chibi-row">
-      <svg class="chibi-cat" viewBox="0 0 64 64"><use href="#chibi-cat-cream" /></svg>
-      <div class="bear-badge">🐻‍❄️🤎🐻</div>
-      <svg class="chibi-cat" viewBox="0 0 64 64"><use href="#chibi-cat-mocha" /></svg>
-    </div>
-    <h1>Enter Our Special Date</h1>
-    <p class="subtitle">Hint: Month & Day (4 digits)</p>
-
-    <div class="dots" id="dots">
-      <div class="dot"></div>
-      <div class="dot"></div>
-      <div class="dot"></div>
-      <div class="dot"></div>
-    </div>
-
-    <div class="error-msg" id="error-msg"></div>
-
-    <div class="keypad">
-      <button class="key-btn" onclick="pressKey('1')">1</button>
-      <button class="key-btn" onclick="pressKey('2')">2</button>
-      <button class="key-btn" onclick="pressKey('3')">3</button>
-      <button class="key-btn" onclick="pressKey('4')">4</button>
-      <button class="key-btn" onclick="pressKey('5')">5</button>
-      <button class="key-btn" onclick="pressKey('6')">6</button>
-      <button class="key-btn" onclick="pressKey('7')">7</button>
-      <button class="key-btn" onclick="pressKey('8')">8</button>
-      <button class="key-btn" onclick="pressKey('9')">9</button>
-      <button class="key-btn" onclick="clearCode()">C</button>
-      <button class="key-btn" onclick="pressKey('0')">0</button>
-      <button class="key-btn" onclick="deleteLast()">⌫</button>
-    </div>
-  </div>
-
-  <!-- SCREEN 2: CUTE QUESTION -->
-  <div id="screen-question" class="container hidden">
-    <div class="chibi-row">
-      <svg class="chibi-cat" viewBox="0 0 64 64"><use href="#chibi-cat-cream" /></svg>
-      <div class="bear-badge">💌🧸</div>
-      <svg class="chibi-cat" viewBox="0 0 64 64"><use href="#chibi-cat-mocha" /></svg>
-    </div>
-    <h1>Do you want to open your surprise?</h1>
-    <p class="subtitle" id="question-sub">Made just for you ❤️</p>
-
-    <div class="btn-row">
-      <button class="action-btn btn-yes" id="yes-btn" onclick="openSurprise()">YES 💖</button>
-      <button class="action-btn btn-no" id="no-btn" onclick="dodgeNo()">NO 🙈</button>
-    </div>
-  </div>
-
-  <!-- SCREEN 3: ANNIVERSARY KEEPSAKE -->
-  <div id="screen-main" class="container hidden">
-    <div class="chibi-row">
-      <svg class="chibi-cat" viewBox="0 0 64 64"><use href="#chibi-cat-cream" /></svg>
-      <div class="bear-badge">🐻‍❄️💖🐻</div>
-      <svg class="chibi-cat" viewBox="0 0 64 64"><use href="#chibi-cat-mocha" /></svg>
-    </div>
-    <h1>Happy Anniversary!</h1>
-    <p class="subtitle">Every moment with you feels like home</p>
-
-    <div class="love-card">
-      <p>My favorite person,</p>
-      <p>
-        Happy anniversary! Looking back at everything we have shared, I am so grateful for every laugh, every late-night conversation, and every little memory that made us who we are.
-      </p>
-      <p>
-        You bring warmth and happiness into my everyday life in ways words barely cover. Thank you for being my safe place, my best friend, and my favorite adventure. Here is to many more chapters together.
-      </p>
-      <div class="signature">Forever yours, 💖</div>
-    </div>
-
-    <div class="gallery">
-      <div class="photo-box">
-        <img src="https://placehold.co/300x300/ffd6e4/5c3d2e?text=Photo+1" alt="Memory 1" />
-        <div class="photo-caption">Our First Date ✨</div>
+  <main class="stage">
+    <!-- Page 1: Intro (1st GIF) -->
+    <section class="slide active" data-slide="0">
+      <h1>Are you ready to be showered with love?</h1>
+      <div class="media-box">
+        <div class="floating-hearts" aria-hidden="true">
+          <span class="heart-float">♥</span>
+          <span class="heart-float">♥</span>
+          <span class="heart-float">♥</span>
+          <span class="heart-float">♥</span>
+        </div>
+        <img src="tenor_gif965263295512251112.gif" alt="Cute cat gif 1" />
       </div>
-      <div class="photo-box">
-        <img src="https://placehold.co/300x300/ffe8d6/5c3d2e?text=Photo+2" alt="Memory 2" />
-        <div class="photo-caption">Favorite Trip 🌸</div>
+      <div class="yes-group">
+        <button class="btn-yes" onclick="nextSlide()">YES</button>
+        <button class="btn-yes" onclick="nextSlide()">YES</button>
       </div>
+    </section>
+
+    <!-- Page 2: 7 Month Anniversary Prachi (2nd GIF) -->
+    <section class="slide" data-slide="1">
+      <h2>Happy 7 Month Anniversary Prachi</h2>
+      <div class="media-box">
+        <img src="tenor_gif8016212917611116132.gif" alt="Cute cat gif 2" />
+      </div>
+      <div class="points-grid">
+        <div class="point-card">To the one who makes every day brighter.</div>
+        <div class="point-card">To the one without whom my days feel incomplete.</div>
+        <div class="point-card">To the boy of my dreams.</div>
+        <div class="point-card">To the one who makes me believe in love.</div>
+      </div>
+    </section>
+
+    <!-- Page 3: If You Were Here (3rd and 4th GIFs) -->
+    <section class="slide" data-slide="2">
+      <h2>If You Were Here... This Would Be Us</h2>
+      <div class="media-box heart-aura">
+        <img src="tenor_gif6270696620355402029.gif" alt="Cute cat gif 3" />
+        <img src="tenor_gif6734064896985783637.gif" alt="Cute cat gif 4" />
+      </div>
+    </section>
+
+    <!-- Page 4: If I Had to Describe You -->
+    <section class="slide" data-slide="3">
+      <h2>If I Had to Describe You...</h2>
+      <div class="describe-grid">
+        <div class="desc-item">
+          <strong>If You Were a Sunset...</strong>
+          <p>I'd stop everything just to admire you.</p>
+        </div>
+        <div class="desc-item">
+          <strong>If You Were a Song...</strong>
+          <p>You'd be the one I'd play on repeat forever.</p>
+        </div>
+        <div class="desc-item">
+          <strong>If You Were a Book...</strong>
+          <p>I'd read every chapter over and over again.</p>
+        </div>
+        <div class="desc-item">
+          <strong>If You Were a Place...</strong>
+          <p>You'd be the place where I feel most at home.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 5: From My Heart to Yours (5th GIF) -->
+    <section class="slide" data-slide="4">
+      <h2>From My Heart to Yours</h2>
+      <div class="media-box">
+        <img src="tenor_gif1581293724799085342.gif" alt="Cute cat gif 5" />
+      </div>
+      <div class="letter-box">
+        <p>Happy 7 month anniversary Prachi, my love.</p>
+        <p>
+          I don't know if words will ever be enough to tell you how much you mean to me,
+          but I will always keep trying. Thank you for bringing so much warmth into my days,
+          for listening, and for making ordinary moments feel special.
+        </p>
+        <p>
+          Here's to 7 months of memories, laughs, and growing together—and to so many more
+          ahead.
+        </p>
+      </div>
+    </section>
+
+    <!-- Page 6: Love Meter -->
+    <section class="slide" data-slide="5">
+      <h2>The meter is full, just like my heart</h2>
+      <div class="meter-wrap">
+        <svg class="meter-svg" viewBox="0 0 240 155" aria-label="Full love meter">
+          <path d="M 25 120 A 95 95 0 0 1 215 120" fill="none" stroke="#f3a6c2" stroke-width="24" stroke-linecap="round" />
+          <path d="M 25 120 A 95 95 0 0 1 215 120" fill="none" stroke="#d9386a" stroke-width="24" stroke-linecap="round" stroke-dasharray="298" stroke-dashoffset="0" />
+          <text class="meter-heart" x="42" y="84" font-size="14" fill="#fff">♥</text>
+          <text class="meter-heart" x="80" y="44" font-size="14" fill="#fff">♥</text>
+          <text class="meter-heart" x="132" y="38" font-size="14" fill="#fff">♥</text>
+          <text class="meter-heart" x="178" y="64" font-size="14" fill="#fff">♥</text>
+          <text class="meter-heart" x="202" y="102" font-size="14" fill="#fff">♥</text>
+          <g class="needle-group">
+            <line x1="120" y1="120" x2="120" y2="42" stroke="#3b1c28" stroke-width="5" stroke-linecap="round" />
+          </g>
+          <circle cx="120" cy="120" r="9" fill="#3b1c28" />
+        </svg>
+        <div class="meter-label">100% Full</div>
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <div class="nav">
+      <button class="nav-btn" id="prevBtn" onclick="prevSlide()">Prev</button>
+      <div class="dots" id="dots"></div>
+      <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Next</button>
     </div>
-  </div>
+  </main>
 
   <script>
-    // Change this 4-digit passcode to your anniversary date
-    const CORRECT_PASSCODE = "1402";
-    let currentInput = "";
-    let noClicks = 0;
+    const slides = document.querySelectorAll(".slide");
+    const dotsContainer = document.getElementById("dots");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    let current = 0;
 
-    function createFloatingHearts() {
-      const container = document.getElementById("hearts-bg");
-      const heartIcons = ["💖", "💕", "💗", "🧸", "✨"];
-      const catVariants = ["#chibi-cat-cream", "#chibi-cat-mocha"];
+    slides.forEach((_, i) => {
+      const dot = document.createElement("button");
+      dot.className = "dot" + (i === 0 ? " active" : "");
+      dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
+      dot.onclick = () => goToSlide(i);
+      dotsContainer.appendChild(dot);
+    });
 
-      for (let i = 0; i < 16; i++) {
-        if (i % 4 === 0) {
-          const catSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-          catSvg.setAttribute("class", "floating-chibi");
-          catSvg.setAttribute("viewBox", "0 0 64 64");
-          catSvg.style.left = `${Math.random() * 100}%`;
-          catSvg.style.animationDuration = `${7 + Math.random() * 6}s`;
-          catSvg.style.animationDelay = `${Math.random() * 6}s`;
-          const useEl = document.createElementNS("http://www.w3.org/2000/svg", "use");
-          useEl.setAttribute("href", catVariants[(i / 4) % catVariants.length]);
-          catSvg.appendChild(useEl);
-          container.appendChild(catSvg);
-        } else {
-          const heart = document.createElement("div");
-          heart.className = "floating-heart";
-          heart.textContent = heartIcons[i % heartIcons.length];
-          heart.style.left = `${Math.random() * 100}%`;
-          heart.style.animationDuration = `${6 + Math.random() * 6}s`;
-          heart.style.animationDelay = `${Math.random() * 6}s`;
-          heart.style.fontSize = `${1.1 + Math.random() * 0.9}rem`;
-          container.appendChild(heart);
+    const dots = document.querySelectorAll(".dot");
+
+    function restartSlideAnimations(slideEl) {
+      const animatedEls = slideEl.querySelectorAll("*");
+      animatedEls.forEach((el) => {
+        el.style.animation = "none";
+      });
+      void slideEl.offsetWidth;
+      animatedEls.forEach((el) => {
+        el.style.animation = "";
+      });
+    }
+
+    function updateUI() {
+      slides.forEach((s, i) => {
+        const isActive = i === current;
+        s.classList.toggle("active", isActive);
+        if (isActive) {
+          restartSlideAnimations(s);
         }
-      }
-    }
-
-    function updateDots() {
-      const dots = document.querySelectorAll(".dot");
-      dots.forEach((dot, index) => {
-        dot.classList.toggle("filled", index < currentInput.length);
       });
+      dots.forEach((d, i) => d.classList.toggle("active", i === current));
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
     }
 
-    function pressKey(num) {
-      if (currentInput.length >= 4) return;
-      currentInput += num;
-      updateDots();
-      document.getElementById("error-msg").textContent = "";
-
-      if (currentInput.length === 4) {
-        setTimeout(checkPasscode, 200);
-      }
+    function goToSlide(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      updateUI();
     }
 
-    function deleteLast() {
-      currentInput = currentInput.slice(0, -1);
-      updateDots();
+    function nextSlide() {
+      goToSlide(current + 1);
     }
 
-    function clearCode() {
-      currentInput = "";
-      updateDots();
-      document.getElementById("error-msg").textContent = "";
+    function prevSlide() {
+      goToSlide(current - 1);
     }
 
-    function showScreen(screenId) {
-      ["screen-lock", "screen-question", "screen-main"].forEach((id) => {
-        const el = document.getElementById(id);
-        el.classList.add("hidden");
-      });
-      const target = document.getElementById(screenId);
-      target.classList.remove("hidden");
-      target.style.animation = "none";
-      void target.offsetWidth;
-      target.style.animation = "fadePop 0.45s ease";
-    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") nextSlide();
+      if (e.key === "ArrowLeft") prevSlide();
+    });
 
-    function checkPasscode() {
-      if (currentInput === CORRECT_PASSCODE) {
-        showScreen("screen-question");
-      } else {
-        const lockScreen = document.getElementById("screen-lock");
-        lockScreen.classList.add("shake");
-        document.getElementById("error-msg").textContent = "Wrong passcode! Try again 🐻";
-        setTimeout(() => {
-          lockScreen.classList.remove("shake");
-          clearCode();
-        }, 500);
-      }
-    }
-
-    function dodgeNo() {
-      noClicks++;
-      const yesBtn = document.getElementById("yes-btn");
-      const sub = document.getElementById("question-sub");
-      const messages = [
-        "Are you sure? 🥺",
-        "Think again! 🐻",
-        "Pretty please? 💕",
-        "Okay, click YES now! 💖"
-      ];
-      sub.textContent = messages[Math.min(noClicks - 1, messages.length - 1)];
-      yesBtn.style.transform = `scale(${1 + noClicks * 0.15})`;
-    }
-
-    function openSurprise() {
-      showScreen("screen-main");
-    }
-
-    createFloatingHearts();
+    updateUI();
   </script>
 </body>
 </html>
